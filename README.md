@@ -1,6 +1,8 @@
-# Credit risk modelling
+# Credit Risk Modelling
 
 An exploration of credit-card payment default using the UCI Default of Credit Card Clients dataset. The original notebooks are retained; the executable benchmark provides a separate, repeatable evaluation.
+
+**Contents:** [Data and method](#data-and-method) · [Held-out results](#held-out-results) · [Run](#run)
 
 ## Data and method
 
