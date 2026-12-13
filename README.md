@@ -1,13 +1,32 @@
 # Credit risk modelling
 
-Exploratory credit risk modelling experiments in Python and Jupyter.
+An exploration of credit-card payment default using the UCI Default of Credit Card Clients dataset. The original notebooks are retained; the executable benchmark provides a separate, repeatable evaluation.
 
-## Existing experiments
-- `credit risk modeling-2.py`: Python script.
-- `credit modelling.ipynb`, `credit risk modeling.ipynb`, `credit risk modeling_code.ipynb`, `credit_simple_logistic[1].ipynb`: notebook variants.
+## Data and method
 
-The canonical experiment, data source, dependency versions and evaluation protocol require verification. Keep all variants until their differences are understood. No production readiness or performance claim is made. Assess calibration, leakage and fairness before any real-world use.
+The [UCI dataset](https://doi.org/10.24432/C55S3H) contains 30,000 observations. The benchmark uses credit limits, repayment status, bill amounts and payment amounts. Identifiers and demographic variables are excluded.
 
-## Reproducible educational benchmark
+A stratified 75/25 holdout separates training from evaluation. Median imputation and scaling are fitted within a logistic regression pipeline using only training observations.
 
-Run `python -m pip install -r requirements-benchmark.txt` then `python benchmark.py`. Downloads the original UCI dataset (Yeh, 2009, DOI 10.24432/C55S3H, CC BY 4.0). Raw records are not committed. The benchmark uses a stratified holdout and training-only transformations; excludes demographic features and identifiers. It is a new reference implementation, not a reproduction of the historic notebook results or a lending decision system. Excluding demographics does not establish fairness. A local approved CSV can be passed with `--data`.
+## Held-out results
+
+| Metric | Value |
+| --- | ---: |
+| Training / test observations | 22,500 / 7,500 |
+| ROC-AUC | 0.7142 |
+| Balanced accuracy | 0.6051 |
+| Brier score | 0.1461 |
+
+[Recorded benchmark run](https://github.com/ANJALI1928/Credit_Risk_Modeling/actions/runs/49094614528).
+
+## Run
+
+```bash
+python -m pip install -r requirements-benchmark.txt
+python benchmark.py
+python -m unittest discover -s tests -v
+```
+
+The benchmark retrieves the public dataset at runtime. Alternatively, pass an approved local CSV with `python benchmark.py --data path/to/data.csv`.
+
+The notebooks document earlier experiments; their original metrics have not been reproduced. This benchmark is educational, not a lending decision system. Excluding demographic variables does not establish fairness.
